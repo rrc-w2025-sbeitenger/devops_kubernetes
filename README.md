@@ -2,51 +2,18 @@
 
 **Sven Beitenger - Developing DevOps**
 
-Portfolio links to a banking app where users can sign in, deposit or withdraw funds, and view their balance and transaction history. Nginx routes requests to the portfolio, Flask backend, and Node.js transactions service. A Python syncer copies transaction records from the backend MongoDB database to the transactions database.
+A student portfolio that links to a banking app. Users can register, sign in, deposit and withdraw funds, and view their balance and transaction history.
 
-## Frontend: A client-side application (e.g., React, Angular, Vue.js) responsible for the user interface and interactions.
+The project uses HTML and CSS, Flask, Express, MongoDB, and Nginx. The [Kubernetes manifests](k8s/) include a Python worker that copies transaction records between the two MongoDB instances.
 
-    Frontend: A client-side application (e.g., React, Angular, Vue.js) responsible for the user interface and interactions.
+## Run locally
 
-    Backend: A server-side application (e.g., Node.js with Express, Python with Flask/Django, Java with Spring Boot) that handles business logic, API requests, and interacts with the database.
+With Docker running, run this from the repository root.
 
-    Transactions: A service specifically for managing and processing all financial transactions related to student portfolios, such as payments for premium features or certifications.
+```sh
+docker compose up --build
+```
 
-    Nginx: Serves as the entry point for all incoming HTTP requests. It acts as a reverse proxy, directing requests to either the frontend static files or proxying API calls to the backend service.
+Open the portfolio at http://localhost and select **View Banking App**.
 
-    MongoDB: A NoSQL database used by the backend service to store all application data (e.g., student profiles, project details, skills).
-
-
-+------------------+     +-------------------+     +-------------------+     +--------------+
-|      Client      | <-> |   Nginx (Port 80) | <-> |     Frontend      |     |              |
-| (Web Browser)    |     | (Reverse Proxy)   |     | (Static Files)    |     |              |
-+------------------+     +-------------------+     +-------------------+     |   MongoDB    |
-                                   |                                         |  (Database)  |
-                                   | API Calls (via Nginx reverse proxy)     |              |
-                                   v                                         |              |
-                                +-------------------+ <---------------------+--------------+
-                                |      Backend      |
-                                |   (API Service)   |
-                                +-------------------+
-                                          |
-                                          |
-                                          v
-                                +-----------------------+
-                                |      Transactions     |
-                                | (Payment Processing)  |
-                                +-----------------------+
-## Technologies Used
-    Frontend: [Specify your frontend framework/library, e.g., React, Angular, Vue.js, or just HTML/CSS/JS]
-
-    Backend: [Specify your backend language/framework, e.g., Node.js/Express, Python/Flask, Java/Spring Boot]
-
-    Transactions: [Specify the technology for the new transactions microservice, e.g., a dedicated microservice using Stripe, PayPal, or another payment gateway.]
-
-    Database: MongoDB
-
-    API Proxy/Web Server: Nginx
-
-    Containerization (Recommended): Docker, Docker Compose (for local development)
-
-
-
+In Docker Compose, use `/api/transactions` after signing in to view your history as JSON. The dashboard's **View Transactions** button uses a route that works with the Kubernetes proxy.
