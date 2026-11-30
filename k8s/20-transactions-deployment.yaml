@@ -19,7 +19,7 @@ spec:
         - name: ghcr-creds
       containers:
         - name: transactions
-          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-transactions:28c8a91044804ebed688387e2ee29cf1cbe6b085
+          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-transactions:19430034343a47d5af9de32ba983b844c6f79bb7
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
