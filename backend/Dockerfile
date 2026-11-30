@@ -1,7 +1,6 @@
 
 # Use official Python base image
-# FROM python:3.10-slim
-FROM public.ecr.aws/docker/library/python:3.11-slim
+FROM docker.io/library/python:3.11-slim
 
 
 # Set environment variables
