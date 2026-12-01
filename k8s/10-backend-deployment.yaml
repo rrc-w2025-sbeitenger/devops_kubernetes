@@ -19,7 +19,7 @@ spec:
         - name: ghcr-creds
       containers:
         - name: backend
-          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-backend:dcb56d07ac7ea7cee685d519500d98baa8deb542
+          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-backend:888a80c819b052516cb2476e3a096396dba027f7
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
