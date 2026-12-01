@@ -19,7 +19,7 @@ spec:
         - name: ghcr-creds
       containers:
         - name: studentportfolio
-          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-studentportfolio:e6ff1ecd15663b62a177db00386ebcafe89b30f7
+          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-studentportfolio:61ff147cbbd189017befab3c9327c00159b2d971
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
