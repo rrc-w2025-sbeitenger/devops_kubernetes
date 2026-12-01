@@ -18,7 +18,7 @@ spec:
         - name: ghcr-creds
       containers:
         - name: syncer
-          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-syncer:392e0eb4e20d05ee4648683890d9b59bd77002c6
+          image: ghcr.io/rrc-w2025-sbeitenger/devops_kubernetes-syncer:7d11c4cebe046b21a8d9c581cd813567fd9d94ac
           env:
             - name: SRC_URI
               value: mongodb://mongo-backend:27017
